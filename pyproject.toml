@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data2mpc"
+version = "0.1.0"
+description = "Turn offline experiment time-series data into validated linear models and simulatable MPC controllers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Data2MPC contributors"}
+]
+keywords = ["mpc", "system-identification", "control", "automation", "osqp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "scikit-learn>=1.2",
+  "pydantic>=2.0",
+  "typer>=0.9",
+  "rich>=13.0",
+  "pyyaml>=6.0",
+  "matplotlib>=3.7",
+  "pyarrow>=14.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kitty-violet/data2mpc"
+Issues = "https://github.com/kitty-violet/data2mpc/issues"
+
+[project.optional-dependencies]
+osqp = ["osqp>=0.6"]
+dev = ["pytest>=7.4", "ruff>=0.4", "osqp>=0.6"]
+
+[project.scripts]
+data2mpc = "data2mpc.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+  ".git",
+  ".mypy_cache",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".tools",
+  ".venv",
+  "artifacts",
+  "build",
+  "dist",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "UP045"]
